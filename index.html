@@ -808,3 +808,542 @@
       color: var(--text-muted);
       margin-top: 22px;
     }
+
+    /* Heart Confetti Burst */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 1.4rem;
+      animation: burstAnim 1.4s ease-out forwards;
+    }
+
+    @keyframes burstAnim {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.32) rotate(var(--rot));
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress Ribbon -->
+  <div class="progress-ribbon" id="progressRibbon" aria-hidden="true"></div>
+
+  <!-- Floating Hearts, Stars & Petals Layer -->
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+
+  <!-- Subtle Ambient Piano Music Toggle (OFF by default) -->
+  <button class="music-toggle" id="musicToggle" aria-label="Toggle background melody">
+    <span class="music-bars">
+      <span></span><span></span><span></span>
+    </span>
+    <span id="musicLabel">Music: Off</span>
+  </button>
+
+  <main>
+    <!-- 1. WELCOME SCREEN -->
+    <section class="welcome-section visible" id="welcome">
+      <div class="brand-tag">Chapter Two – Us, Again</div>
+
+      <div class="envelope-stage" id="envelopeStage" role="button" tabindex="0" aria-label="Interactive Envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter">
+          <span style="font-size: 1.65rem;">🌸💌✨</span>
+          <p class="handwritten" style="font-size: 1.38rem; color: var(--cherry-dark); margin-top: 4px;">
+            For my favourite person...
+          </p>
+        </div>
+        <div class="envelope-pocket"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+
+      <h1 class="welcome-title">Hey Kabbu! 🥺</h1>
+      <p class="welcome-sub">Madam ji, ek chhoti si baat sunogi?</p>
+
+      <button class="btn-primary" id="openLetterBtn">
+        Open My Letter <span>💌</span>
+      </button>
+    </section>
+
+    <div class="flourish-divider">✦ 🌸 ✦</div>
+
+    <!-- 2. OUR LITTLE WORLD -->
+    <section id="our-world">
+      <div class="section-header">
+        <h2>Our Little World</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">The chaos, the giggles, and everything in between</p>
+      </div>
+
+      <div class="polaroid-grid">
+        <div class="polaroid">
+          <div class="polaroid-art">
+            <svg width="70" height="70" viewBox="0 0 64 64" fill="none">
+              <path d="M14 28H34V42C34 46.4183 30.4183 50 26 50H22C17.5817 50 14 46.4183 14 42V28Z" fill="#E57373"/>
+              <path d="M34 32H37C39.2091 32 41 33.7909 41 36C41 38.2091 39.2091 40 37 40H34" stroke="#C62828" stroke-width="2.5"/>
+              <path d="M32 32H50V44C50 47.866 46.866 51 43 51H39C35.134 51 32 47.866 32 44V32Z" fill="#F8BBD0" stroke="#C62828" stroke-width="2"/>
+              <path d="M29 18C29 15 32 13 34 16C36 13 39 15 39 18C39 22 34 25 34 25C34 25 29 22 29 18Z" fill="#C62828"/>
+            </svg>
+          </div>
+          <div class="polaroid-caption">Endless random talks</div>
+        </div>
+
+        <div class="polaroid">
+          <div class="polaroid-art">
+            <svg width="70" height="70" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="34" r="18" fill="#FFE082" stroke="#E57373" stroke-width="2"/>
+              <path d="M24 30C25 28 27 28 28 30" stroke="#3B2828" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M36 30C37 28 39 28 40 30" stroke="#3B2828" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M25 38C27 43 37 43 39 38" stroke="#C62828" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M14 16L16 20L20 22L16 24L14 28L12 24L8 22L12 20L14 16Z" fill="#E57373"/>
+              <path d="M50 14L51.5 17L54.5 18.5L51.5 20L50 23L48.5 20L45.5 18.5L48.5 17L50 14Z" fill="#C62828"/>
+            </svg>
+          </div>
+          <div class="polaroid-caption">Your unbeatable laugh</div>
+        </div>
+
+        <div class="polaroid">
+          <div class="polaroid-art">
+            <svg width="70" height="70" viewBox="0 0 64 64" fill="none">
+              <circle cx="40" cy="24" r="9" fill="#FFCA28"/>
+              <path d="M20 44H44C48.4183 44 52 40.4183 52 36C52 31.8369 48.8186 28.4167 44.7524 28.0352C43.3688 22.8414 38.6341 19 33 19C26.3726 19 21 24.3726 21 31C21 31.3474 21.0148 31.6914 21.0437 32.0312C17.0819 32.5078 14 35.8935 14 40C14 42.2091 15.7909 44 18 44H20Z" fill="#FFFFFF" stroke="#F48FB1" stroke-width="2.2"/>
+              <path d="M28 49L26 53M35 49L33 53" stroke="#E57373" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="polaroid-caption">Silly little fights</div>
+        </div>
+
+        <div class="polaroid">
+          <div class="polaroid-art">
+            <svg width="70" height="70" viewBox="0 0 64 64" fill="none">
+              <path d="M26 24C26 19.5 21 17 17.5 20.5C14 17 9 19.5 9 24C9 31 17.5 37 17.5 37C17.5 37 26 31 26 24Z" fill="#F48FB1"/>
+              <path d="M53 28C53 22.5 47 19.5 42.5 24C38 19.5 32 22.5 32 28C32 36.5 42.5 44 42.5 44C42.5 44 53 36.5 53 28Z" fill="#C62828"/>
+              <path d="M22 44C28 48 36 48 41 44" stroke="#8E1B1B" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="polaroid-caption">Always coming back</div>
+        </div>
+      </div>
+
+      <div class="hindi-quote-box">
+        “Humari nok-jhok toh chalti rahegi, par tumse baat kiye bina achha nahi lagta.”
+      </div>
+    </section>
+
+    <div class="flourish-divider">✦ 💕 ✦</div>
+
+    <!-- 3. A LITTLE REMINDER -->
+    <section id="reminder">
+      <div class="scrapbook-card reminder-card">
+        <div class="washi-tape"></div>
+        <div class="reminder-icon">🌷✨</div>
+        <h2 style="font-size: 1.8rem; margin-bottom: 12px;">A Little Reminder</h2>
+        <p class="reminder-text">
+          “Things aren't always perfect. We both get upset, we both make mistakes, but I don't want us to forget all the beautiful things we share.”
+        </p>
+      </div>
+    </section>
+
+    <div class="flourish-divider">✦ 🌷 ✦</div>
+
+    <!-- 4. FIVE LITTLE PROMISES -->
+    <section id="promises">
+      <div class="section-header">
+        <h2>Five Little Promises</h2>
+        <p class="tap-hint">Tap each card to seal our promise 🤍</p>
+      </div>
+
+      <div class="promises-list">
+        <div class="promise-card" onclick="togglePromise(this)">
+          <div class="promise-num">1</div>
+          <div class="promise-content">
+            <div class="promise-title">More understanding.</div>
+            <div class="promise-note">Listening to understand each other's heart, not just to reply.</div>
+          </div>
+          <div class="promise-status">🤍</div>
+        </div>
+
+        <div class="promise-card" onclick="togglePromise(this)">
+          <div class="promise-num">2</div>
+          <div class="promise-content">
+            <div class="promise-title">More laughter.</div>
+            <div class="promise-note">Turning silly moods into inside jokes within minutes.</div>
+          </div>
+          <div class="promise-status">🤍</div>
+        </div>
+
+        <div class="promise-card" onclick="togglePromise(this)">
+          <div class="promise-num">3</div>
+          <div class="promise-content">
+            <div class="promise-title">Less unnecessary arguments.</div>
+            <div class="promise-note">Choosing peace and hugs over winning a pointless debate.</div>
+          </div>
+          <div class="promise-status">🤍</div>
+        </div>
+
+        <div class="promise-card" onclick="togglePromise(this)">
+          <div class="promise-num">4</div>
+          <div class="promise-content">
+            <div class="promise-title">More quality time.</div>
+            <div class="promise-note">Undivided attention, long talks, and making ordinary days special.</div>
+          </div>
+          <div class="promise-status">🤍</div>
+        </div>
+
+        <div class="promise-card" onclick="togglePromise(this)">
+          <div class="promise-num">5</div>
+          <div class="promise-content">
+            <div class="promise-title">Never stop choosing each other.</div>
+            <div class="promise-note">On easy days and tough days—always on the same team.</div>
+          </div>
+          <div class="promise-status">🤍</div>
+        </div>
+      </div>
+
+      <div class="promise-counter" id="promiseCounter">0 of 5 promises sealed with love</div>
+    </section>
+
+    <div class="flourish-divider">✦ ✨ ✦</div>
+
+    <!-- 5. CHAPTER TWO -->
+    <section id="chapter-two">
+      <div class="section-header">
+        <h2>Chapter Two</h2>
+        <p class="tap-hint">Tap the book cover to turn the page 📖</p>
+      </div>
+
+      <div class="book-wrapper">
+        <div class="storybook" id="storybook" onclick="openBook()">
+          <div class="book-cover">
+            <div class="book-cover-border">
+              <span style="font-size: 2rem; margin-bottom: 8px;">📕✨</span>
+              <div style="font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.88;">Our Story</div>
+              <h3 style="color: #FFF9F5; font-size: 2rem; margin: 6px 0;">Chapter Two</h3>
+              <p class="handwritten" style="font-size: 1.42rem; color: #FFCDD2;">Kabbu &amp; Me</p>
+              <span style="margin-top: 14px; font-size: 0.8rem; background: rgba(255,255,255,0.18); padding: 5px 15px; border-radius: 99px;">
+                Tap to open →
+              </span>
+            </div>
+          </div>
+
+          <div class="book-inside">
+            <div class="chapter-badge">Page 01 • A Fresh Start</div>
+            <h3 style="font-size: 1.78rem; margin-bottom: 12px;">
+              “Every beautiful story deserves another chapter.”
+            </h3>
+            <p style="color: var(--text-muted); font-size: 1rem; max-width: 380px;">
+              I don't want to erase our old memories. I just want us to create even more beautiful ones.
+            </p>
+            <div style="margin-top: 14px; font-size: 1.35rem;">🌸 ❤️ 🌸</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="flourish-divider">✦ 🌹 ✦</div>
+
+    <!-- 6. THE BIG QUESTION -->
+    <section id="big-question">
+      <div class="scrapbook-card question-box">
+        <div class="washi-tape"></div>
+        <div style="font-size: 1.85rem; margin-bottom: 6px;">🥺🌹</div>
+        <h2 class="question-title">Toh meri Kabbu, shall we start again?</h2>
+
+        <div class="choice-buttons">
+          <button class="btn-primary btn-yes" id="btnStartAgain">
+            Let's start again ❤️
+          </button>
+          <button class="btn-tease" id="btnTeaseMore">
+            Abhi aur manao mujhe 🙈
+          </button>
+        </div>
+
+        <div class="response-reveal" id="yesResponse">
+          <p class="handwritten" style="font-size: 1.75rem; color: var(--cherry-red); line-height: 1.2;">
+            Yayyy! Best decision ever, Madam ji! 🥰❤️
+          </p>
+          <p style="font-size: 0.92rem; color: var(--text-dark); margin-top: 6px;">
+            Virtual hug locked in! Ab jaldi se ek pyari si smile bhej do. Scroll down for your letter... 👇
+          </p>
+        </div>
+
+        <div class="response-reveal" id="teaseResponse">
+          <p class="handwritten" style="font-size: 1.68rem; color: var(--cherry-dark); line-height: 1.2;" id="teaseHeadline">
+            Hukum mere aaka! 🙇‍♂️🍫
+          </p>
+          <p style="font-size: 0.92rem; color: var(--text-dark); margin-top: 6px;" id="teaseBody">
+            Bilkul manayenge! Tumhara gussa bhi cute lagta hai, par smile usse 100x zyada. Take all the time you want—extra chocolates, ice cream, aur full pampering pending hai! 🍦✨
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="flourish-divider">✦ 💌 ✦</div>
+
+    <!-- 7. FINAL LOVE LETTER -->
+    <section id="final-letter">
+      <div class="section-header">
+        <h2>From My Heart to Yours</h2>
+      </div>
+
+      <div class="letter-paper">
+        <div class="letter-text">
+          <p>Dear Kabbu,</p>
+          <p>
+            I know we haven't always agreed on everything. We've had our arguments, our little misunderstandings and our moments of silence.
+          </p>
+          <p>
+            But somewhere between all of that, you're still my favourite person.
+          </p>
+          <p>
+            I don't want us to keep counting who was right or wrong. I just want us to understand each other better, laugh together again and make more beautiful memories.
+          </p>
+          <p>
+            So, what do you say? A fresh chapter, with the same two people and a little more love?
+          </p>
+          <p class="letter-sign">I love you, Kabbu. ❤️</p>
+        </div>
+      </div>
+
+      <footer>
+        Made with endless love just for Kavita • Chapter Two ✨
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // 0. Reading Progress Ribbon
+    const progressRibbon = document.getElementById('progressRibbon');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressRibbon.style.width = pct + '%';
+    }, { passive: true });
+
+    // 1. Floating Hearts, Stars & Flowers Generator
+    const floatingLayer = document.getElementById('floatingLayer');
+    const symbols = ['❤️', '🌸', '✨', '🤍', '🌷', '💕'];
+
+    function createFloatingElement() {
+      const el = document.createElement('span');
+      el.className = 'float-item';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (12 + Math.random() * 12) + 'px';
+      const duration = 9 + Math.random() * 9;
+      el.style.animationDuration = duration + 's';
+      el.style.animationDelay = (Math.random() * 3) + 's';
+      floatingLayer.appendChild(el);
+
+      setTimeout(() => {
+        el.remove();
+      }, (duration + 3) * 1000);
+    }
+
+    for (let i = 0; i < 12; i++) {
+      setTimeout(createFloatingElement, i * 400);
+    }
+    setInterval(createFloatingElement, 1600);
+
+    // 2. Envelope Interaction & Smooth Scroll
+    const envelopeStage = document.getElementById('envelopeStage');
+    const openLetterBtn = document.getElementById('openLetterBtn');
+
+    function triggerEnvelopeOpen() {
+      envelopeStage.classList.add('open');
+      burstHearts(window.innerWidth / 2, window.innerHeight * 0.42);
+      setTimeout(() => {
+        document.getElementById('our-world').scrollIntoView({ behavior: 'smooth' });
+      }, 750);
+    }
+
+    envelopeStage.addEventListener('click', triggerEnvelopeOpen);
+    openLetterBtn.addEventListener('click', triggerEnvelopeOpen);
+
+    // 3. Scroll Reveal Observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('section:not(.welcome-section)').forEach(sec => {
+      observer.observe(sec);
+    });
+
+    // 4. Five Little Promises Interactive Cards + Live Counter
+    const promiseCounter = document.getElementById('promiseCounter');
+
+    function updatePromiseCounter() {
+      const sealedCount = document.querySelectorAll('.promise-card.sealed').length;
+      if (sealedCount === 0) {
+        promiseCounter.textContent = '0 of 5 promises sealed with love';
+      } else if (sealedCount < 5) {
+        promiseCounter.textContent = `${sealedCount} of 5 promises sealed with love 💕`;
+      } else {
+        promiseCounter.textContent = 'All 5 promises sealed forever! Us, always ❤️✨';
+      }
+    }
+
+    function togglePromise(card) {
+      const isSealed = card.classList.toggle('sealed');
+      const statusIcon = card.querySelector('.promise-status');
+      statusIcon.textContent = isSealed ? '❤️' : '🤍';
+      updatePromiseCounter();
+      if (isSealed) {
+        const rect = card.getBoundingClientRect();
+        burstHearts(rect.left + rect.width / 2, rect.top + 20, 6);
+      }
+    }
+
+    // 5. Chapter Two Animated Book Opening
+    function openBook() {
+      const book = document.getElementById('storybook');
+      if (!book.classList.contains('opened')) {
+        book.classList.add('opened');
+        const rect = book.getBoundingClientRect();
+        burstHearts(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+      }
+    }
+
+    // 6. The Big Question Interactions
+    const btnStartAgain = document.getElementById('btnStartAgain');
+    const btnTeaseMore = document.getElementById('btnTeaseMore');
+    const yesResponse = document.getElementById('yesResponse');
+    const teaseResponse = document.getElementById('teaseResponse');
+    const teaseHeadline = document.getElementById('teaseHeadline');
+    const teaseBody = document.getElementById('teaseBody');
+
+    let teaseCount = 0;
+    const teaseMessages = [
+      {
+        head: "Hukum mere aaka! 🙇‍♂️🍫",
+        body: "Bilkul manayenge! Tumhara gussa bhi cute lagta hai, par smile usse 100x zyada. Take all the time you want—extra chocolates aur full pampering pending hai! 🍦✨"
+      },
+      {
+        head: "Abhi bhi gussa? Haww! 🥺🌹",
+        body: "Theek hai, ek aur virtual tight hug aur 1000 sorrys! Jab tak meri Kabbu khush nahi hoti, main haar nahi maanunga. ❤️"
+      },
+      {
+        head: "Okay fine, tum jeeti! 👑💖",
+        body: "Madam ji always wins! Ab toh thoda sa muskura do please? Neeche ek chhota sa letter likha hai tumhare liye... 💌"
+      }
+    ];
+
+    btnStartAgain.addEventListener('click', (e) => {
+      teaseResponse.classList.remove('show');
+      yesResponse.classList.add('show');
+      burstHearts(e.clientX, e.clientY, 18);
+    });
+
+    btnTeaseMore.addEventListener('click', (e) => {
+      yesResponse.classList.remove('show');
+      const msg = teaseMessages[teaseCount % teaseMessages.length];
+      teaseHeadline.textContent = msg.head;
+      teaseBody.textContent = msg.body;
+      teaseResponse.classList.remove('show');
+      void teaseResponse.offsetWidth;
+      teaseResponse.classList.add('show');
+      teaseCount++;
+      burstHearts(e.clientX, e.clientY, 8);
+    });
+
+    // 7. Heart Confetti Burst Utility
+    function burstHearts(x, y, count = 12) {
+      const items = ['❤️', '💖', '🌸', '✨'];
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'burst-heart';
+        span.textContent = items[i % items.length];
+        span.style.left = x + 'px';
+        span.style.top = y + 'px';
+        const angle = (Math.PI * 2 * i) / count;
+        const dist = 45 + Math.random() * 65;
+        span.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        span.style.setProperty('--ty', (Math.sin(angle) * dist - 30) + 'px');
+        span.style.setProperty('--rot', (Math.random() * 60 - 30) + 'deg');
+        document.body.appendChild(span);
+        setTimeout(() => span.remove(), 1400);
+      }
+    }
+
+    // 8. Lightweight Gentle Piano Chords via Web Audio API (OFF by default)
+    const musicToggle = document.getElementById('musicToggle');
+    const musicLabel = document.getElementById('musicLabel');
+    let audioCtx = null;
+    let isPlaying = false;
+    let melodyTimer = null;
+
+    const chords = [
+      [349.23, 440.00, 523.25, 659.25],
+      [261.63, 329.63, 392.00, 493.88],
+      [293.66, 349.23, 440.00, 523.25],
+      [233.08, 293.66, 349.23, 440.00]
+    ];
+    let step = 0;
+
+    function playSoftNote(freq) {
+      if (!audioCtx) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+      gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.15);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 2.2);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 2.3);
+    }
+
+    function startMelody() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      isPlaying = true;
+      musicToggle.classList.add('playing');
+      musicLabel.textContent = 'Music: On';
+
+      const tick = () => {
+        if (!isPlaying) return;
+        const chord = chords[Math.floor(step / 4) % chords.length];
+        const note = chord[step % chord.length];
+        playSoftNote(note);
+        step++;
+        melodyTimer = setTimeout(tick, 680);
+      };
+      tick();
+    }
+
+    function stopMelody() {
+      isPlaying = false;
+      clearTimeout(melodyTimer);
+      musicToggle.classList.remove('playing');
+      musicLabel.textContent = 'Music: Off';
+    }
+
+    musicToggle.addEventListener('click', () => {
+      if (isPlaying) {
+        stopMelody();
+      } else {
+        startMelody();
+      }
+    });
+  </script>
+</body>
+</html>
